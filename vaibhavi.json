@@ -1,0 +1,44 @@
+# INGREDIENT AUTOCOMPLETE SUGGESTIONS
+
+@app.route("/api/suggestions", methods=["GET"])
+def ingredient_suggestions():
+
+    query = request.args.get("q", "").strip().lower()
+
+    if not query:
+        return jsonify([])
+
+    ingredients_file = os.path.join(
+        BASE_DIR,
+        "ingredients.txt"
+    )
+
+    suggestions = []
+
+    try:
+        with open(
+            ingredients_file,
+            "r",
+            encoding="utf-8"
+        ) as file:
+
+            for line in file:
+
+                line = line.strip()
+
+                if not line:
+                    continue
+
+                ingredient_name = line.split("|", 1)[0].strip()
+
+                if ingredient_name.lower().startswith(query):
+                    suggestions.append(ingredient_name)
+
+    except OSError:
+
+        return jsonify({
+            "success": False,
+            "output": "Could not read ingredient database."
+        }), 500
+
+    return jsonify(suggestions)
