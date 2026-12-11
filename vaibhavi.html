@@ -1,0 +1,355 @@
+            border-radius: 12px;
+            padding: 18px;
+            background: #F9FCF9;
+            overflow-wrap: anywhere;
+        }
+        .result.show {
+            display: block;
+        }
+        .result h3 {
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+        .result p {
+            font-size: 13px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+        .notice {
+            background: #FFF7E5;
+            color: #79591D;
+            border: 1px solid #F3E4BE;
+            border-radius: 10px;
+            padding: 13px;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+        .database-placeholder {
+            text-align: center;
+            padding: 32px 15px;
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 13px;
+        }
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            padding: 20px 0;
+        }
+        /* SEARCH HISTORY */
+        .history-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .history-list {
+            display: grid;
+            gap: 13px;
+        }
+        .history-item {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 17px 19px;
+        }
+        .history-item h3 {
+            color: var(--green);
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+        .history-meta {
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 10px;
+        }
+        .history-result {
+            font-size: 13px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+        .history-empty {
+            text-align: center;
+            padding: 30px 15px;
+            color: var(--muted);
+            background: #FFFFFF;
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+            font-size: 13px;
+        }
+        .history-message {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 12px;
+        }
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1000px) {
+            .sidebar {
+                width: 205px;
+            }
+            .main {
+                padding: 25px 22px;
+            }
+            .hero-symbol {
+                font-size: 70px;
+            }
+        }
+        @media (max-width: 760px) {
+            .layout {
+                display: block;
+            }
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .brand {
+                margin-bottom: 15px;
+            }
+            .nav-label,
+            .sidebar-note {
+                display: none;
+            }
+            .navigation {
+                display: flex;
+                gap: 6px;
+                overflow-x: auto;
+            }
+            .nav-link {
+                width: auto;
+                white-space: nowrap;
+                margin: 0;
+                padding: 10px;
+            }
+            .main {
+                padding: 22px 15px;
+            }
+            .cards {
+                grid-template-columns: 1fr;
+            }
+            .hero {
+                padding: 25px;
+            }
+            .hero-symbol {
+                display: none;
+            }
+            .topbar h1 {
+                font-size: 23px;
+            }
+            .status {
+                font-size: 10px;
+                padding: 8px 10px;
+            }
+            .search-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">⌕</div>
+            <div>
+                <h2>Food Lens</h2>
+                <p>Know what goes into your food.</p>
+            </div>
+        </div>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="navigation">
+            <button class="nav-link active" data-section="home">
+                ⌂ Dashboard
+            </button>
+            <button class="nav-link" data-section="ingredient-search">
+                ⌕ Ingredient Search
+            </button>
+            <button class="nav-link" data-section="product-analysis">
+                ◈ Product Analysis
+            </button>
+            <button class="nav-link" data-section="search-history">
+                ◷ Search History
+            </button>
+        </nav>
+        <div class="sidebar-note">
+            <strong>🍃 Eat with awareness</strong>
+            Understand ingredient information and make more informed food
+            choices with Food Lens.
+        </div>
+    </aside>
+    <!-- MAIN AREA -->
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Food Dashboard</h1>
+                <p>Explore ingredients. Understand your food.</p>
+            </div>
+        </header>
+        <!-- DASHBOARD -->
+        <section class="section" id="home">
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="eyebrow">WELCOME TO FOOD LENS</div>
+                    <h2>Look beyond the label.</h2>
+                    <p>
+                        Search food ingredients, explore their functions,
+                        and analyse product ingredient lists through one
+                        simple interface.
+                    </p>
+                    <button class="btn btn-light" data-go="product-analysis">
+                        Analyse a Product →
+                    </button>
+                </div>
+                <div class="hero-symbol">🌿</div>
+            </div>
+            <div class="section-heading">
+                <div>
+                    <h2>Your Workspace</h2>
+                    <p>Tools available in Food Lens</p>
+                </div>
+            </div>
+            <div class="cards">
+                <article class="stat-card">
+                    <div class="stat-icon">⌕</div>
+                    <h3>Search</h3>
+                    <p>Look up individual ingredients.</p>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon">◈</div>
+                    <h3>Analyse</h3>
+                    <p>Check ingredients listed in a product.</p>
+                </article>
+                <article class="stat-card" data-go="search-history" style="cursor: pointer;">
+    <div class="stat-icon">↺</div>
+    <h3>History</h3>
+    <p>View your previously searched ingredients.</p>
+</article>
+            </div>
+        </section>
+        <!-- INGREDIENT SEARCH -->
+        <section class="section" id="ingredient-search">
+            <div class="section-heading">
+                <div>
+                    <h2>Ingredient Search</h2>
+                    <p>Find an ingredient in the Food Lens database.</p>
+                </div>
+            </div>
+            <div class="panel">
+<form id="search-form">
+    <div class="field">
+        <label for="ingredient-name">
+            Ingredient Name
+        </label>
+        <div class="search-row">
+            <input
+                id="ingredient-name"
+                type="text"
+                placeholder="e.g. sugar"
+                autocomplete="off"
+                required
+            >
+            <button
+                class="btn btn-primary"
+                type="submit"
+            >
+                Search Ingredient
+            </button>
+        </div>
+        <!-- AUTOCOMPLETE DROPDOWN -->
+        <div
+            id="ingredient-suggestions"
+            class="suggestions-list"
+            role="listbox"
+            aria-label="Ingredient suggestions"
+            hidden
+        ></div>
+    </div>
+</form>
+                <div class="result" id="search-result" aria-live="polite"></div>
+            </div>
+        </section>
+        <!-- PRODUCT ANALYSIS -->
+        <section class="section" id="product-analysis">
+            <div class="section-heading">
+                <div>
+                    <h2>Product Analysis</h2>
+                    <p>Enter a product and its ingredient list.</p>
+                </div>
+            </div>
+            <div class="panel">
+                <form id="analysis-form">
+                    <div class="field">
+                        <label for="product-name">Product Name</label>
+                        <input
+                            id="product-name"
+                            type="text"
+                            placeholder="e.g. Packaged Biscuits"
+                            required
+                        >
+                    </div>
+                    <div class="field">
+                        <label for="product-ingredients">
+                            Ingredients List
+                        </label>
+                        <textarea
+                            id="product-ingredients"
+                            placeholder="Enter ingredients separated by commas, e.g. sugar, salt, flour"
+                            required
+                        ></textarea>
+                    </div>
+                    <button class="btn btn-primary" type="submit">
+                        Analyse Product →
+                    </button>
+                </form>
+                <div class="result" id="analysis-result" aria-live="polite"></div>
+            </div>
+        </section>
+        <!-- SEARCH HISTORY -->
+        <section class="section" id="search-history" hidden>
+            <div class="section-heading">
+                <div>
+                    <h2>Search History</h2>
+                    <p>Your previously searched ingredients.</p>
+                </div>
+                <div class="history-actions">
+                    <button class="btn btn-primary" id="refresh-history" type="button">
+                        Refresh
+                    </button>
+                    <button class="btn btn-primary" id="clear-history" type="button">
+                        Clear History
+                    </button>
+                </div>
+            </div>
+            <div class="history-list" id="history-list" aria-live="polite">
+                <div class="history-empty">Loading search history...</div>
+            </div>
+            <p class="history-message" id="history-message" aria-live="polite"></p>
+        </section>
+        <!-- INGREDIENT DATABASE -->
+        <section class="section" id="database">
+            <div class="section-heading">
+        </section>
+    </main>
+</div>
+<script>
+    // NAVIGATION
+    document.querySelectorAll("[data-section]").forEach(button => {
+        button.addEventListener("click", async () => {
+            document.querySelectorAll(".nav-link").forEach(link => {
+                link.classList.remove("active");
+            });
+            button.classList.add("active");
+            const target = document.getElementById(button.dataset.section);
+            if (target) {
+                target.hidden = false;
+                target.scrollIntoView({ behavior: "smooth" });
+            }
+            if (button.dataset.section === "search-history") {
+                await loadHistory();
+            }
+        });
+    });
